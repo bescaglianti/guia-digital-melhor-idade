@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Digital da Melhor Idade</title>
+<meta name="description" content="Guia simples para pessoas idosas usarem o celular e o aplicativo do banco com segurança.">
+<style>
+  :root {
+    --fundo: #FFF9EF;
+    --texto: #1B1F3B;
+    --cartao: #FFFFFF;
+    --borda: #1B1F3B;
+    --primaria: #0B4F8A;
+    --primaria-texto: #FFFFFF;
+    --sucesso: #1E6B2E;
+    --sucesso-fundo: #E3F4E6;
+    --perigo: #A4161A;
+    --perigo-fundo: #FDE6E6;
+    --destaque-fundo: #FFF0B3;
+    --tam: 22px;
+  }
+  body.contraste {
+    --fundo: #000000;
+    --texto: #FFFF00;
+    --cartao: #000000;
+    --borda: #FFFF00;
+    --primaria: #FFFF00;
+    --primaria-texto: #000000;
+    --sucesso: #7CFF7C;
+    --sucesso-fundo: #000000;
+    --perigo: #FF8080;
+    --perigo-fundo: #000000;
+    --destaque-fundo: #000000;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: var(--tam); }
+  body {
+    margin: 0;
+    font-family: Verdana, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+  .barra {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--cartao);
+    border-bottom: 3px solid var(--borda);
+    padding: 0.4rem 0.6rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center;
+  }
+  .barra button {
+    font-size: 17px; padding: 6px 10px; min-height: 48px; font-weight: bold;
+    background: var(--cartao); color: var(--texto);
+    border: 2px solid var(--borda); border-radius: 10px; cursor: pointer;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+  h1, h2, .cartao, ol.passos > li { scroll-margin-top: 90px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.6rem 0; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 0.4rem 0 0.8rem; }
+  h3 { font-size: 1.1rem; margin: 1rem 0 0.4rem; }
+  p { margin: 0.5rem 0 0.9rem; }
+  .tela { display: none; }
+  .tela.ativa { display: block; }
+  .cartao {
+    background: var(--cartao);
+    border: 3px solid var(--borda);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 1rem;
+  }
+  .btn {
+    display: block; width: 100%;
+    font-size: 1rem; font-weight: bold; font-family: inherit;
+    min-height: 64px; padding: 0.7rem 1rem; margin: 0.6rem 0;
+    background: var(--primaria); color: var(--primaria-texto);
+    border: 3px solid var(--borda); border-radius: 14px;
+    cursor: pointer; text-align: center; text-decoration: none;
+  }
+  .btn.secundario { background: var(--cartao); color: var(--texto); }
+  .btn:focus-visible, .barra button:focus-visible, input:focus-visible {
+    outline: 5px solid #F4A100; outline-offset: 3px;
+  }
+  .menu .btn { text-align: left; display: flex; align-items: center; gap: 0.8rem; }
+  .menu .icone { font-size: 1.8rem; line-height: 1; }
+  label { font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  input[type=text] {
+    width: 100%; font-size: 1.1rem; padding: 0.7rem;
+    border: 3px solid var(--borda); border-radius: 12px;
+    background: var(--cartao); color: var(--texto);
+  }
+  .aviso {
+    background: var(--destaque-fundo);
+    border: 3px solid var(--borda);
+    border-left-width: 12px;
+    border-radius: 12px;
+    padding: 0.7rem 1rem; margin: 1rem 0;
+  }
+  ol.passos { padding-left: 0; list-style: none; counter-reset: passo; }
+  ol.passos > li {
+    counter-increment: passo;
+    position: relative;
+    padding: 0.6rem 0.6rem 0.6rem 3.2rem;
+    margin-bottom: 0.7rem;
+    border: 2px solid var(--borda); border-radius: 12px;
+    background: var(--cartao);
+  }
+  ol.passos > li::before {
+    content: counter(passo);
+    position: absolute; left: 0.6rem; top: 0.55rem;
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--primaria); color: var(--primaria-texto);
+    font-weight: bold; text-align: center; line-height: 2rem;
+  }
+  .abas { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+  .abas button {
+    flex: 1; font-size: 0.9rem; font-weight: bold; min-height: 56px;
+    border: 3px solid var(--borda); border-radius: 12px; cursor: pointer;
+    background: var(--cartao); color: var(--texto);
+  }
+  .abas button[aria-selected=true] { background: var(--primaria); color: var(--primaria-texto); }
+  .msg {
+    border: 2px dashed var(--borda); border-radius: 12px;
+    padding: 0.7rem 0.9rem; margin: 0.6rem 0; font-style: italic;
+    background: var(--cartao);
+  }
+  .resposta { display: none; padding: 0.7rem 0.9rem; border-radius: 12px; margin-top: 0.6rem; border: 3px solid; }
+  .resposta.certa { display: block; background: var(--sucesso-fundo); border-color: var(--sucesso); }
+  .resposta.errada { display: block; background: var(--perigo-fundo); border-color: var(--perigo); }
+  .duas { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .duas .btn { flex: 1 1 200px; }
+  .celular {
+    max-width: 360px; margin: 0.8rem auto;
+    border: 6px solid var(--borda); border-radius: 28px;
+    padding: 1rem; background: var(--cartao);
+  }
+  .treino-selo {
+    text-align: center; font-weight: bold; font-size: 0.8rem;
+    background: var(--destaque-fundo); border: 2px solid var(--borda);
+    border-radius: 8px; padding: 0.2rem; margin-bottom: 0.6rem;
+  }
+  .valor { font-size: 1.5rem; font-weight: bold; }
+  footer { text-align: center; font-size: 0.75rem; padding: 1.5rem 1rem 2.5rem; }
+  .oculto { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<!-- Barra de acessibilidade: sempre visível -->
+<div class="barra" role="toolbar" aria-label="Ajustes de leitura">
+  <button type="button" id="btnMenos" aria-label="Diminuir letras">A−</button>
+  <button type="button" id="btnMais" aria-label="Aumentar letras">A+</button>
+  <button type="button" id="btnContraste">🌓 Contraste</button>
+  <button type="button" id="btnOuvir" aria-label="Ouvir esta página em voz alta">🔊 Ouvir</button>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ TELA 1: BOAS-VINDAS ============ -->
+<section class="tela ativa" id="tela-entrada" aria-labelledby="t-entrada">
+  <h1 id="t-entrada">👋 Bem-vindo ao Guia Digital da Melhor Idade</h1>
+  <p>Aqui você aprende, no seu tempo, a usar o celular e o aplicativo do banco com mais <strong>segurança</strong> e <strong>tranquilidade</strong>.</p>
+
+  <div class="cartao" id="caixaNome">
+    <label for="nome">Qual é o seu primeiro nome?</label>
+    <input type="text" id="nome" autocomplete="given-name" maxlength="40" placeholder="Exemplo: Maria">
+    <p style="font-size:0.85rem">Guardamos apenas o seu primeiro nome, o dia e o horário em que você usou o site, só para sabermos quantas pessoas o guia ajudou. Essas informações não são compartilhadas com ninguém. <strong>Este site nunca vai pedir senha, CPF ou número de cartão.</strong></p>
+    <p id="erroNome" class="oculto" role="alert" style="color:var(--perigo);font-weight:bold">Por favor, escreva o seu primeiro nome.</p>
+    <button class="btn" type="button" id="btnEntrar">Entrar ➜</button>
+  </div>
+
+  <div class="cartao oculto" id="caixaVoltou">
+    <p class="valor" id="olaNome">Que bom te ver de novo!</p>
+    <button class="btn" type="button" id="btnContinuar">Continuar ➜</button>
+    <button class="btn secundario" type="button" id="btnNaoSouEu">Não sou eu, quero escrever outro nome</button>
+  </div>
+</section>
+
+<!-- ============ TELA 2: MENU ============ -->
+<section class="tela" id="tela-menu" aria-labelledby="t-menu">
+  <h1 id="t-menu">Olá, <span id="nomeMenu"></span>! 😊</h1>
+  <p>Escolha o que você quer aprender. Pode ir em qualquer ordem e voltar quantas vezes quiser.</p>
+  <div class="menu">
+    <button class="btn" type="button" data-ir="senhas"><span class="icone" aria-hidden="true">🔐</span><span>1. Senhas e biometria (digital ou rosto)</span></button>
+    <button class="btn" type="button" data-ir="instalar"><span class="icone" aria-hidden="true">📲</span><span>2. Baixar o aplicativo certo do banco</span></button>
+    <button class="btn" type="button" data-ir="golpes"><span class="icone" aria-hidden="true">🚨</span><span>3. É golpe ou não? (jogo)</span></button>
+    <button class="btn" type="button" data-ir="tela"><span class="icone" aria-hidden="true">🔎</span><span>4. Letras maiores no celular</span></button>
+    <button class="btn" type="button" data-ir="pix"><span class="icone" aria-hidden="true">💸</span><span>5. Treinar um Pix sem medo</span></button>
+  </div>
+  <div class="aviso">
+    <strong>Gostou? Ajude com a sua opinião!</strong><br>
+    São poucas perguntas, bem rapidinhas.
+    <a class="btn" id="linkOpiniao" href="#" target="_blank" rel="noopener">⭐ Dar minha opinião</a>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 1: SENHAS ============ -->
+<section class="tela" id="tela-senhas" aria-labelledby="t-senhas">
+  <h1 id="t-senhas">🔐 Senhas e biometria</h1>
+  <p>A <strong>biometria</strong> é usar a sua <strong>digital</strong> (o dedo) ou o seu <strong>rosto</strong> no lugar da senha. Assim você não precisa lembrar a senha toda hora, e ninguém consegue ver você digitando.</p>
+
+  <h2>Passo A: ligar a digital no celular</h2>
+  <div class="abas" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-aba="bio-android">Android</button>
+    <button type="button" role="tab" aria-selected="false" data-aba="bio-iphone">iPhone</button>
+  </div>
+  <ol class="passos" id="bio-android">
+    <li>Abra o ícone de <strong>⚙️ Configurações</strong>.</li>
+    <li>Toque em <strong>Segurança</strong> (em alguns celulares o nome é “Biometria e segurança”).</li>
+    <li>Toque em <strong>Impressão digital</strong> e siga o que aparece na tela, encostando o dedo várias vezes.</li>
+  </ol>
+  <ol class="passos oculto" id="bio-iphone">
+    <li>Abra o ícone de <strong>⚙️ Ajustes</strong>.</li>
+    <li>Toque em <strong>Face ID e Código</strong> (ou <strong>Touch ID e Código</strong> nos modelos com botão redondo).</li>
+    <li>Toque em <strong>Configurar</strong> e siga o que aparece na tela.</li>
+  </ol>
+
+  <h2>Passo B: ligar a biometria no aplicativo do banco</h2>
+  <ol class="passos">
+    <li>Entre no aplicativo do seu banco com a senha, como você já faz.</li>
+    <li>Procure <strong>Perfil</strong>, <strong>Meu cadastro</strong> ou <strong>Configurações</strong> (costuma ficar no cantinho de cima ou de baixo).</li>
+    <li>Toque em <strong>Segurança</strong> e ligue a opção <strong>Entrar com biometria</strong> (ou “digital”, ou “Face ID”).</li>
+  </ol>
+  <p style="font-size:0.85rem">Os nomes mudam um pouco de banco para banco e de celular para celular. Se não achar, peça ajuda a alguém de confiança ou ligue para o número atrás do seu cartão.</p>
+
+  <h2>Como guardar a senha com segurança</h2>
+  <div class="cartao">
+    <p>✅ <strong>Pode:</strong> anotar num caderninho que fica <strong>guardado em casa</strong>, sem escrever o nome do banco do lado.</p>
+    <p>✅ <strong>Pode:</strong> usar uma senha que lembre algo só seu, que não seja sua data de nascimento.</p>
+    <p>❌ <strong>Não pode:</strong> guardar a senha junto com o cartão ou dentro da carteira.</p>
+    <p>❌ <strong>Não pode:</strong> falar a senha para ninguém, nem por telefone. <strong>O banco nunca pede a sua senha.</strong></p>
+  </div>
+  <button class="btn secundario voltar" type="button">⬅ Voltar ao início</button>
+</section>
+
+<!-- ============ MÓDULO 2: INSTALAR ============ -->
+<section class="tela" id="tela-instalar" aria-labelledby="t-instalar">
+  <h1 id="t-instalar">📲 Baixar o aplicativo certo do banco</h1>
+  <div class="aviso">⚠️ <strong>Regra de ouro:</strong> nunca instale aplicativo por um link que chegou por mensagem, SMS ou e-mail. Baixe <strong>só pela loja</strong> do celular.</div>
+  <div class="abas" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-aba="inst-android">Android</button>
+    <button type="button" role="tab" aria-selected="false" data-aba="inst-iphone">iPhone</button>
+  </div>
+  <ol class="passos" id="inst-android">
+    <li>Abra a <strong>Play Store</strong> (o ícone é um triângulo colorido ▶️).</li>
+    <li>Toque na lupa 🔍 e escreva o nome do seu banco.</li>
+    <li><strong>Confira</strong> se embaixo do nome do aplicativo aparece o nome do próprio banco como empresa, e se ele tem <strong>milhões de downloads</strong>.</li>
+    <li>Toque em <strong>Instalar</strong> e espere terminar.</li>
+    <li>Toque em <strong>Abrir</strong>. Pronto!</li>
+  </ol>
+  <ol class="passos oculto" id="inst-iphone">
+    <li>Abra a <strong>App Store</strong> (o ícone azul com a letra “A”).</li>
+    <li>Toque em <strong>Buscar</strong> 🔍 e escreva o nome do seu banco.</li>
+    <li><strong>Confira</strong> se embaixo do nome do aplicativo aparece o nome do próprio banco e se ele tem muitas avaliações.</li>
+    <li>Toque em <strong>Obter</strong> e confirme com o seu rosto, digital ou senha do iPhone.</li>
+    <li>Toque em <strong>Abrir</strong>. Pronto!</li>
+  </ol>
+  <h2>Manter o aplicativo atualizado</h2>
+  <p>De vez em quando, abra a loja, procure o aplicativo do banco e, se aparecer o botão <strong>Atualizar</strong>, toque nele. As atualizações deixam o aplicativo mais seguro.</p>
+  <button class="btn secundario voltar" type="button">⬅ Voltar ao início</button>
+</section>
+
+<!-- ============ MÓDULO 3: GOLPES ============ -->
+<section class="tela" id="tela-golpes" aria-labelledby="t-golpes">
+  <h1 id="t-golpes">🚨 É golpe ou não?</h1>
+  <p>Leia cada mensagem e responda. Não tem problema errar: aqui é só treino!</p>
+  <div id="quiz"></div>
+  <div class="cartao oculto" id="placar" role="status"></div>
+
+  <div class="aviso">
+    <strong>Na dúvida, desligue.</strong> Depois ligue <strong>você mesmo</strong> para o número que está <strong>atrás do seu cartão</strong>.
+  </div>
+
+  <h2>Caí em um golpe. E agora?</h2>
+  <ol class="passos">
+    <li>Ligue <strong>na hora</strong> para o seu banco, pelo número atrás do cartão ou pelo aplicativo oficial.</li>
+    <li>Se foi um Pix, peça para o banco acionar o <strong>MED</strong> (é o pedido de devolução do Pix).</li>
+    <li>Faça um <strong>boletim de ocorrência</strong>. Em São Paulo dá para fazer pela internet, na Delegacia Eletrônica.</li>
+    <li>Conte para alguém da família. Cair em golpe <strong>não é vergonha</strong>: acontece com pessoas de todas as idades.</li>
+  </ol>
+  <button class="btn secundario voltar" type="button">⬅ Voltar ao início</button>
+</section>
+
+<!-- ============ MÓDULO 4: TELA ============ -->
+<section class="tela" id="tela-tela" aria-labelledby="t-tela">
+  <h1 id="t-tela">🔎 Letras maiores no celular</h1>
+  <p>Você pode deixar as letras e os ícones do seu celular maiores. Isso não estraga nada e dá para voltar como era quando quiser.</p>
+  <div class="abas" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-aba="tela-android">Android</button>
+    <button type="button" role="tab" aria-selected="false" data-aba="tela-iphone">iPhone</button>
+  </div>
+  <ol class="passos" id="tela-android">
+    <li>Abra <strong>⚙️ Configurações</strong>.</li>
+    <li>Toque em <strong>Tela</strong> (ou <strong>Acessibilidade</strong>, dependendo da marca).</li>
+    <li>Toque em <strong>Tamanho da fonte</strong> (ou “Tamanho e estilo da fonte”).</li>
+    <li>Arraste a bolinha para a <strong>direita</strong> até as letras ficarem confortáveis.</li>
+    <li>Na mesma tela, procure <strong>Tamanho da exibição</strong> ou <strong>Zoom da tela</strong> para aumentar também os ícones.</li>
+  </ol>
+  <ol class="passos oculto" id="tela-iphone">
+    <li>Abra <strong>⚙️ Ajustes</strong>.</li>
+    <li>Toque em <strong>Tela e Brilho</strong>.</li>
+    <li>Toque em <strong>Tamanho do Texto</strong> e arraste a bolinha para a <strong>direita</strong>.</li>
+    <li>Volte e ligue <strong>Texto em Negrito</strong> para as letras ficarem mais fortes.</li>
+    <li>Para letras ainda maiores: <strong>Ajustes ➜ Acessibilidade ➜ Tela e Tamanho do Texto ➜ Texto Maior</strong>.</li>
+  </ol>
+  <h2>Brilho da tela</h2>
+  <p>Passe o dedo de <strong>cima para baixo</strong> na tela. Vai aparecer uma barrinha com um ☀️ sol: arraste para a direita para clarear.</p>
+  <div class="aviso">💡 <strong>Dica:</strong> neste site, os botões <strong>A+</strong> e <strong>🌓 Contraste</strong> lá em cima também deixam a leitura mais fácil. E o botão <strong>🔊 Ouvir</strong> lê o texto em voz alta.</div>
+  <button class="btn secundario voltar" type="button">⬅ Voltar ao início</button>
+</section>
+
+<!-- ============ MÓDULO 5: PIX ============ -->
+<section class="tela" id="tela-pix" aria-labelledby="t-pix">
+  <h1 id="t-pix">💸 Treinar um Pix sem medo</h1>
+  <p>Este é um <strong>treino</strong>: nenhum dinheiro de verdade sai da sua conta. Vamos pagar R$ 25,00 para a padaria do bairro.</p>
+
+  <div class="celular" aria-live="polite">
+    <div class="treino-selo">🎓 MODO TREINO — dinheiro de mentira</div>
+
+    <div id="pix1">
+      <p><strong>Passo 1 de 3</strong></p>
+      <p>A padaria passou a chave Pix pelo celular: <strong>(19) 99999-0000</strong>.</p>
+      <p>Toque no botão abaixo para “digitar” a chave:</p>
+      <button class="btn" type="button" id="pixChave">Colocar a chave (19) 99999-0000</button>
+    </div>
+
+    <div id="pix2" class="oculto">
+      <p><strong>Passo 2 de 3</strong></p>
+      <p>Quanto você vai pagar?</p>
+      <p class="valor">R$ 25,00</p>
+      <button class="btn" type="button" id="pixValor">Continuar</button>
+    </div>
+
+    <div id="pix3" class="oculto">
+      <p><strong>Passo 3 de 3 — o mais importante!</strong></p>
+      <p>Antes de confirmar, <strong>sempre leia o nome</strong> de quem vai receber:</p>
+      <div class="cartao">
+        Você vai pagar <strong>R$ 25,00</strong> para:<br>
+        <span class="valor">Carlos Henrique Prado</span><br>
+        Banco: Banco Exemplo S.A.
+      </div>
+      <p>Esse é o nome da padaria que você queria pagar?</p>
+      <div class="duas">
+        <button class="btn" type="button" id="pixConfirmar">Sim, confirmar</button>
+        <button class="btn secundario" type="button" id="pixCancelar">Não, cancelar</button>
+      </div>
+    </div>
+
+    <div id="pixFim" class="oculto"></div>
+  </div>
+  <button class="btn secundario oculto" type="button" id="pixDeNovo">🔁 Treinar de novo</button>
+  <button class="btn secundario voltar" type="button">⬅ Voltar ao início</button>
+</section>
+
+</main>
+
+<footer>
+  Projeto de extensão do curso de Análise e Desenvolvimento de Sistemas — Uninter
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO: links do registro de acessos e do formulário
+   ========================================================= */
+const CONFIG = {
+  URL_REGISTRO: "https://script.google.com/macros/s/AKfycbz_JLeIBACpF2J4JmjuC-DtB_QOWYX7hOIBkn4SLQJ0qRvwaZAWlh5opsR23GOJDlXW/exec",
+  URL_FORMULARIO: "https://docs.google.com/forms/d/e/1FAIpQLSfq9xGza4iNPhUYcZODXSEA9T0k5umxh0_a8e1k5zz0GJMmbA/viewform"
+};
+
+/* ---------- Guardar dados no navegador (com proteção) ---------- */
+function lerLocal(chave) {
+  try { return localStorage.getItem(chave); } catch (e) { return null; }
+}
+function gravarLocal(chave, valor) {
+  try { localStorage.setItem(chave, valor); } catch (e) { /* ignora */ }
+}
+function apagarLocal(chave) {
+  try { localStorage.removeItem(chave); } catch (e) { /* ignora */ }
+}
+
+/* ---------- Registro de acesso (nome, data, horário, evento) ---------- */
+let nomeUsuario = "";
+let tamanhoAtual = 22;
+
+function tipoDispositivo() {
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad/i.test(ua)) return "iPhone/iPad";
+  if (/Android/i.test(ua)) return "Android";
+  return "Computador";
+}
+
+function registrar(evento) {
+  if (!CONFIG.URL_REGISTRO || CONFIG.URL_REGISTRO.indexOf("http") !== 0) {
+    console.warn("Registro não configurado:", evento);
+    return;
+  }
+  const dados = {
+    nome: nomeUsuario,
+    evento: evento,
+    dispositivo: tipoDispositivo(),
+    horarioLocal: new Date().toLocaleString("pt-BR")
+  };
+  try {
+    fetch(CONFIG.URL_REGISTRO, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    }).catch(function () { /* sem internet: ignora */ });
+  } catch (e) { /* ignora */ }
+}
+
+/* ---------- Navegação entre telas ---------- */
+const NOMES_MODULOS = {
+  senhas: "Módulo 1 - Senhas e biometria",
+  instalar: "Módulo 2 - Instalar aplicativo",
+  golpes: "Módulo 3 - Jogo É golpe ou não",
+  tela: "Módulo 4 - Letras maiores",
+  pix: "Módulo 5 - Treino de Pix"
+};
+
+function mostrarTela(id) {
+  pararLeitura();
+  document.querySelectorAll(".tela").forEach(function (t) { t.classList.remove("ativa"); });
+  const tela = document.getElementById("tela-" + id);
+  tela.classList.add("ativa");
+  window.scrollTo(0, 0);
+  const titulo = tela.querySelector("h1");
+  if (titulo) { titulo.setAttribute("tabindex", "-1"); titulo.focus(); }
+}
+
+function abrirModulo(id) {
+  mostrarTela(id);
+  registrar("Abriu " + NOMES_MODULOS[id]);
+}
+
+document.querySelectorAll("[data-ir]").forEach(function (b) {
+  b.addEventListener("click", function () { abrirModulo(b.getAttribute("data-ir")); });
+});
+document.querySelectorAll(".voltar").forEach(function (b) {
+  b.addEventListener("click", function () { mostrarTela("menu"); });
+});
+
+/* ---------- Abas Android / iPhone ---------- */
+document.querySelectorAll(".abas").forEach(function (grupo) {
+  const botoes = grupo.querySelectorAll("button");
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      botoes.forEach(function (outro) {
+        outro.setAttribute("aria-selected", "false");
+        document.getElementById(outro.getAttribute("data-aba")).classList.add("oculto");
+      });
+      b.setAttribute("aria-selected", "true");
+      document.getElementById(b.getAttribute("data-aba")).classList.remove("oculto");
+      const plataforma = b.textContent.trim();
+      gravarLocal("plataforma", plataforma);
+    });
+  });
+});
+
+function aplicarPlataformaSalva() {
+  let preferida = lerLocal("plataforma");
+  if (!preferida) preferida = /iPhone|iPad/i.test(navigator.userAgent) ? "iPhone" : "Android";
+  document.querySelectorAll(".abas button").forEach(function (b) {
+    if (b.textContent.trim() === preferida) b.click();
+  });
+}
+
+/* ---------- Entrada com o nome ---------- */
+function entrar(nome, evento) {
+  nomeUsuario = nome;
+  document.getElementById("nomeMenu").textContent = nome;
+  registrar(evento);
+  mostrarTela("menu");
+}
+
+document.getElementById("btnEntrar").addEventListener("click", function () {
+  const campo = document.getElementById("nome");
+  let nome = campo.value.trim().split(/\s+/)[0] || "";
+  nome = nome.replace(/[^A-Za-zÀ-ÿ'-]/g, "");
+  if (!nome) {
+    document.getElementById("erroNome").classList.remove("oculto");
+    campo.focus();
+    return;
+  }
+  nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
+  gravarLocal("nome", nome);
+  entrar(nome, "Entrou no site (primeiro acesso)");
+});
+document.getElementById("nome").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") document.getElementById("btnEntrar").click();
+});
+document.getElementById("btnContinuar").addEventListener("click", function () {
+  entrar(lerLocal("nome"), "Voltou ao site");
+});
+document.getElementById("btnNaoSouEu").addEventListener("click", function () {
+  apagarLocal("nome");
+  document.getElementById("caixaVoltou").classList.add("oculto");
+  document.getElementById("caixaNome").classList.remove("oculto");
+  document.getElementById("nome").focus();
+});
+
+(function iniciar() {
+  const salvo = lerLocal("nome");
+  if (salvo) {
+    document.getElementById("olaNome").textContent = "Que bom te ver de novo, " + salvo + "!";
+    document.getElementById("caixaNome").classList.add("oculto");
+    document.getElementById("caixaVoltou").classList.remove("oculto");
+  }
+  const link = document.getElementById("linkOpiniao");
+  if (CONFIG.URL_FORMULARIO.indexOf("http") === 0) {
+    link.href = CONFIG.URL_FORMULARIO;
+  } else {
+    link.removeAttribute("target");
+  }
+  link.addEventListener("click", function () { registrar("Abriu o formulário de opinião"); });
+  aplicarPlataformaSalva();
+  const tam = parseInt(lerLocal("tamanho"), 10);
+  if (tam) aplicarTamanho(tam);
+  if (lerLocal("contraste") === "sim") document.body.classList.add("contraste");
+})();
+
+/* ---------- Tamanho da letra e contraste ---------- */
+function aplicarTamanho(px) {
+  tamanhoAtual = Math.max(18, Math.min(34, px));
+  document.documentElement.style.setProperty("--tam", tamanhoAtual + "px");
+  gravarLocal("tamanho", String(tamanhoAtual));
+}
+document.getElementById("btnMais").addEventListener("click", function () { aplicarTamanho(tamanhoAtual + 3); });
+document.getElementById("btnMenos").addEventListener("click", function () { aplicarTamanho(tamanhoAtual - 3); });
+document.getElementById("btnContraste").addEventListener("click", function () {
+  const ligado = document.body.classList.toggle("contraste");
+  gravarLocal("contraste", ligado ? "sim" : "nao");
+});
+
+/* ---------- Leitura em voz alta ---------- */
+const temVoz = "speechSynthesis" in window;
+const btnOuvir = document.getElementById("btnOuvir");
+if (!temVoz) btnOuvir.classList.add("oculto");
+
+function pararLeitura() {
+  if (temVoz) window.speechSynthesis.cancel();
+  btnOuvir.textContent = "🔊 Ouvir";
+}
+btnOuvir.addEventListener("click", function () {
+  if (!temVoz) return;
+  if (window.speechSynthesis.speaking) { pararLeitura(); return; }
+  const tela = document.querySelector(".tela.ativa");
+  const partes = [];
+  tela.querySelectorAll("h1, h2, p, li, .msg, .aviso, label").forEach(function (el) {
+    if (el.offsetParent !== null && !el.closest(".oculto")) partes.push(el.innerText);
+  });
+  const fala = new SpeechSynthesisUtterance(partes.join(". "));
+  fala.lang = "pt-BR";
+  fala.rate = 0.9;
+  fala.onend = pararLeitura;
+  window.speechSynthesis.speak(fala);
+  btnOuvir.textContent = "⏹ Parar";
+});
+
+/* ---------- Jogo: É golpe ou não? ---------- */
+const PERGUNTAS = [
+  {
+    tipo: "📩 SMS",
+    texto: "BANCO: Seu cartão foi BLOQUEADO. Clique no link para desbloquear agora: bit.ly/desbloq-cartao",
+    golpe: true,
+    explica: "Banco não manda link para desbloquear cartão. Nunca clique. Se ficou preocupado, abra o aplicativo oficial ou ligue para o número atrás do cartão."
+  },
+  {
+    tipo: "💬 WhatsApp",
+    texto: "Oi mãe, troquei de número! Esse é o novo. Pode me fazer um Pix de R$ 800? Amanhã te devolvo.",
+    golpe: true,
+    explica: "É o golpe do “número novo”. Antes de qualquer coisa, ligue para o número ANTIGO do seu filho ou filha e confirme por voz."
+  },
+  {
+    tipo: "📞 Ligação",
+    texto: "Aqui é da Central de Segurança do seu banco. Vimos uma compra suspeita. Para cancelar, digite sua senha no teclado do telefone.",
+    golpe: true,
+    explica: "O banco NUNCA pede sua senha, nem por telefone. Desligue e ligue você mesmo para o número atrás do cartão."
+  },
+  {
+    tipo: "📱 Aplicativo do banco",
+    texto: "Você acabou de pagar o pão. Logo depois, dentro do aplicativo oficial do banco que você mesmo abriu, aparece: “Pix enviado: R$ 12,00 para Padaria Bom Pão”.",
+    golpe: false,
+    explica: "Está tudo certo: é só o comprovante de um pagamento que você mesmo fez, dentro do aplicativo oficial."
+  },
+  {
+    tipo: "📞 Ligação",
+    texto: "Senhor, seu cartão foi clonado. Vamos mandar um motoboy do banco aí na sua casa buscar o cartão.",
+    golpe: true,
+    explica: "Banco não busca cartão em casa. Nunca entregue seu cartão a ninguém. Se o cartão tem problema, você mesmo pode cortá-lo e pedir outro pelo banco."
+  },
+  {
+    tipo: "🛒 Play Store",
+    texto: "Você procurou o seu banco na Play Store. O aplicativo tem o nome do banco como empresa e mais de 10 milhões de downloads.",
+    golpe: false,
+    explica: "Pode instalar! Esses são os sinais de que é o aplicativo oficial."
+  },
+  {
+    tipo: "💬 WhatsApp",
+    texto: "PARABÉNS!!! Você ganhou R$ 5.000 no sorteio de fim de ano. Pague só a taxa de R$ 49,90 para liberar o prêmio.",
+    golpe: true,
+    explica: "Ninguém precisa pagar para receber prêmio. Se você não participou de sorteio nenhum, é golpe."
+  }
+];
+
+let acertos = 0;
+let respondidas = 0;
+
+function montarQuiz() {
+  const area = document.getElementById("quiz");
+  area.innerHTML = "";
+  acertos = 0;
+  respondidas = 0;
+  document.getElementById("placar").classList.add("oculto");
+  PERGUNTAS.forEach(function (q, i) {
+    const cartao = document.createElement("div");
+    cartao.className = "cartao";
+    cartao.innerHTML =
+      '<h2>Situação ' + (i + 1) + ' de ' + PERGUNTAS.length + ' — ' + q.tipo + '</h2>' +
+      '<div class="msg"></div>' +
+      '<div class="duas">' +
+        '<button class="btn" type="button" data-golpe="sim">🚫 É golpe</button>' +
+        '<button class="btn secundario" type="button" data-golpe="nao">✅ Pode confiar</button>' +
+      '</div>' +
+      '<div class="resposta" role="status"></div>';
+    cartao.querySelector(".msg").textContent = "“" + q.texto + "”";
+    const resp = cartao.querySelector(".resposta");
+    cartao.querySelectorAll("[data-golpe]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const disseGolpe = b.getAttribute("data-golpe") === "sim";
+        const acertou = disseGolpe === q.golpe;
+        cartao.querySelectorAll("[data-golpe]").forEach(function (x) { x.disabled = true; x.style.opacity = "0.6"; });
+        b.style.opacity = "1";
+        resp.className = "resposta " + (acertou ? "certa" : "errada");
+        resp.innerHTML = "<strong>" + (acertou ? "👏 Acertou! " : "Quase! ") +
+          (q.golpe ? "Isso é golpe." : "Isso é seguro.") + "</strong><br>";
+        resp.appendChild(document.createTextNode(q.explica));
+        respondidas++;
+        if (acertou) acertos++;
+        if (respondidas === PERGUNTAS.length) mostrarPlacar();
+      });
+    });
+    area.appendChild(cartao);
+  });
+}
+
+function mostrarPlacar() {
+  const placar = document.getElementById("placar");
+  placar.classList.remove("oculto");
+  placar.innerHTML = '<p class="valor">Você acertou ' + acertos + ' de ' + PERGUNTAS.length + '! 🎉</p>' +
+    '<p>' + (acertos >= 5 ? "Muito bem! Você já sabe se proteger." : "Cada treino deixa você mais preparado. Que tal jogar de novo?") + '</p>' +
+    '<button class="btn secundario" type="button" id="jogarDeNovo">🔁 Jogar de novo</button>';
+  document.getElementById("jogarDeNovo").addEventListener("click", function () {
+    montarQuiz();
+    window.scrollTo(0, 0);
+  });
+  registrar("Terminou o jogo de golpes: " + acertos + " de " + PERGUNTAS.length + " acertos");
+}
+montarQuiz();
+
+/* ---------- Treino de Pix ---------- */
+function pixPasso(id) {
+  ["pix1", "pix2", "pix3", "pixFim"].forEach(function (p) { document.getElementById(p).classList.add("oculto"); });
+  document.getElementById(id).classList.remove("oculto");
+}
+document.getElementById("pixChave").addEventListener("click", function () { pixPasso("pix2"); });
+document.getElementById("pixValor").addEventListener("click", function () { pixPasso("pix3"); });
+document.getElementById("pixConfirmar").addEventListener("click", function () {
+  pixPasso("pixFim");
+  document.getElementById("pixFim").innerHTML =
+    '<div class="resposta errada"><strong>Opa! Repare no nome.</strong><br>' +
+    'Você queria pagar a <strong>padaria</strong>, mas o nome que apareceu era de uma pessoa: <strong>Carlos Henrique Prado</strong>. ' +
+    'Quando o nome não bate, <strong>cancele</strong> e confira a chave com quem vai receber. ' +
+    'Depois de confirmado, o Pix é muito difícil de desfazer.</div>';
+  document.getElementById("pixDeNovo").classList.remove("oculto");
+  registrar("Treino de Pix: confirmou sem conferir o nome");
+});
+document.getElementById("pixCancelar").addEventListener("click", function () {
+  pixPasso("pixFim");
+  document.getElementById("pixFim").innerHTML =
+    '<div class="resposta certa"><strong>👏 Muito bem!</strong><br>' +
+    'O nome era de uma pessoa, e não da padaria. Você fez certo em <strong>cancelar</strong>. ' +
+    'Sempre leia o nome de quem vai receber antes de confirmar um Pix.</div>';
+  document.getElementById("pixDeNovo").classList.remove("oculto");
+  registrar("Treino de Pix: conferiu o nome e cancelou");
+});
+document.getElementById("pixDeNovo").addEventListener("click", function () {
+  document.getElementById("pixDeNovo").classList.add("oculto");
+  pixPasso("pix1");
+});
+</script>
+</body>
+</html>
